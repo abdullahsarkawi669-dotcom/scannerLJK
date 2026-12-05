@@ -208,61 +208,61 @@
     </div>
 
     <!-- Header & Navigasi Utama -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <header id="main-app-header" class="bg-white border-b border-slate-200 sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+            <div class="flex flex-wrap items-center justify-between py-2.5 gap-2">
                 <!-- Identitas Aplikasi -->
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-                        <i data-lucide="scan-line" class="w-6 h-6"></i>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                        <i data-lucide="scan-line" class="w-5 h-5"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">GUScan <span class="text-indigo-600">ID</span></h1>
-                            <span id="data-source-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">
+                            <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900">GUScan <span class="text-indigo-600">ID</span></h1>
+                            <span id="data-source-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                                <span>Memuat data...</span>
+                                <span>Memuat...</span>
                             </span>
                         </div>
-                        <p class="text-xs text-slate-500 hidden sm:block">Sistem Pemindai Lembar Jawaban Komputer Ujian Santri</p>
+                        <p class="text-[11px] text-slate-500 hidden sm:block">Sistem Pemindai Lembar Jawaban Komputer Ujian Santri</p>
                     </div>
                 </div>
 
                 <!-- Ringkasan Ujian Aktif & Tombol Paket Ujian / Data Santri -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="openPresetModal(false)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition" title="Simpan atau Muat Desain LJK & Kunci Jawaban">
+                    <button onclick="openPresetModal(false)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition" title="Simpan atau Muat Desain LJK & Kunci Jawaban">
                         <i data-lucide="folder-open" class="w-3.5 h-3.5 text-indigo-600"></i>
-                        <span>Paket Ujian</span>
+                        <span class="hidden sm:inline">Paket Ujian</span>
                         <span id="saved-presets-badge" class="px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[10px] font-extrabold">0</span>
                     </button>
-                    <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" title="Muat ulang database santri dari file .js atau .json">
+                    <label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" title="Muat ulang database santri dari file .js atau .json">
                         <i data-lucide="database" class="w-3.5 h-3.5 text-indigo-600"></i>
                         <span class="hidden md:inline">Data Santri</span>
                         <input type="file" accept=".js,.json" class="hidden" onchange="handleImportSantriFile(event)">
                     </label>
-                    <div class="text-right border-l border-slate-200 pl-3">
-                        <div id="header-exam-title" class="text-xs sm:text-sm font-bold text-slate-800 truncate max-w-[140px] sm:max-w-[230px]">SAS</div>
-                        <div id="header-exam-meta" class="text-[11px] sm:text-xs text-indigo-600 font-semibold">40 Soal • Opsi A-E</div>
+                    <div class="text-right border-l border-slate-200 pl-2.5">
+                        <div id="header-exam-title" class="text-xs sm:text-sm font-bold text-slate-800 truncate max-w-[120px] sm:max-w-[210px]">SAS</div>
+                        <div id="header-exam-meta" class="text-[10px] sm:text-xs text-indigo-600 font-semibold">40 Soal • Opsi A-E</div>
                     </div>
                 </div>
             </div>
 
             <!-- 4 Bilah Navigasi Utama -->
-            <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto pb-2.5 pt-1" aria-label="Tabs">
-                <button onclick="switchTab('setup')" id="tab-btn-setup" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm">
+            <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto pb-2 pt-0.5" aria-label="Tabs">
+                <button onclick="switchTab('setup')" id="tab-btn-setup" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm">
                     <i data-lucide="printer" class="w-4 h-4"></i>
                     <span>1. Desain & Cetak LJK</span>
                 </button>
-                <button onclick="switchTab('key')" id="tab-btn-key" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <button onclick="switchTab('key')" id="tab-btn-key" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
                     <i data-lucide="key-round" class="w-4 h-4"></i>
                     <span>2. Kunci Jawaban</span>
                     <span id="key-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-100 text-amber-800 font-bold">0/40</span>
                 </button>
-                <button onclick="switchTab('scan')" id="tab-btn-scan" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <button onclick="switchTab('scan')" id="tab-btn-scan" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
                     <i data-lucide="camera" class="w-4 h-4"></i>
                     <span>3. Scan LJK</span>
                 </button>
-                <button onclick="switchTab('results')" id="tab-btn-results" class="tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+                <button onclick="switchTab('results')" id="tab-btn-results" class="tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
                     <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                     <span>4. Dashboard & Rekap</span>
                     <span id="results-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
@@ -272,7 +272,7 @@
     </header>
 
     <!-- Konten Utama -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
         <!-- ================================================================= -->
         <!-- BILAH 1: 1. DESAIN & CETAK LJK                                    -->
@@ -292,6 +292,24 @@
                     </div>
 
                     <div class="space-y-4">
+                        <!-- Pilihan Mode Pemindaian LJK -->
+                        <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200/80">
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-950 mb-2">Mode Pemindaian di Bilah "3. Scan LJK"</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" id="btn-scanmode-direct" onclick="setScanMode('direct')" class="flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-indigo-600 bg-white text-indigo-700 text-xs font-extrabold shadow-sm transition">
+                                    <i data-lucide="zap" class="w-4 h-4"></i>
+                                    <span>Mode Scan Langsung</span>
+                                </button>
+                                <button type="button" id="btn-scanmode-database" onclick="setScanMode('database')" class="flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border border-slate-300 bg-white/80 text-slate-600 hover:bg-white text-xs font-semibold transition">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                    <span>Mode Database Santri</span>
+                                </button>
+                            </div>
+                            <p id="scanmode-hint" class="text-[11px] text-slate-600 mt-2 leading-relaxed">
+                                <strong>Mode Scan Langsung (Default):</strong> Tombol Scan langsung aktif tanpa memilih santri. Nilai tampil besar di samping tombol Scan untuk tulis nilai manual.
+                            </p>
+                        </div>
+
                         <!-- Nama Sekolah / Lembaga -->
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Sekolah / Pesantren / Lembaga</label>
@@ -450,188 +468,199 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- BILAH 3: 3. SCAN LJK                                              -->
+        <!-- BILAH 3: 3. SCAN LJK (SEDERHANA & STICKY TOP SCAN + NILAI)        -->
         <!-- ================================================================= -->
-        <section id="tab-scan" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Kolom Kiri (7 Kolom): Pemilihan Kelas & Santri + Kamera 1x Scan -->
-            <div class="lg:col-span-7 space-y-4">
+        <section id="tab-scan" class="tab-panel hidden space-y-4">
 
-                <!-- Panel 3 Langkah Sebelum Scan -->
-                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- BILAH STICKY PALING ATAS: TOMBOL SCAN & NILAI SELALU TERLIHAT WALAU DISCROLL -->
+            <div class="sticky top-[92px] sm:top-[100px] z-20 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-md border border-indigo-200/90">
+                <div class="flex items-stretch justify-between gap-2.5 sm:gap-4">
+                    <!-- Kiri: Tombol Utama Scan LJK & Aksi Cepat -->
+                    <div class="flex-1 flex flex-col justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center">!</span>
-                            <h2 class="text-sm sm:text-base font-bold text-slate-900">Pilih Santri Sebelum Memindai LJK</h2>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="openPresetModal(false)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition" title="Muat desain LJK & kunci jawaban ujian lain untuk scan susulan">
-                                <i data-lucide="folder-open" class="w-3 h-3"></i>
-                                <span>Muat Desain LJK</span>
+                            <button id="btn-start-scan" onclick="startSingleShotCamera()" class="flex-1 flex items-center justify-center gap-2 py-3 sm:py-3.5 px-4 sm:px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-black text-sm sm:text-base shadow-md shadow-indigo-200 disabled:shadow-none transition">
+                                <i data-lucide="camera" class="w-5 h-5 shrink-0"></i>
+                                <span id="btn-start-scan-label">Mulai Scan LJK</span>
                             </button>
-                            <span id="class-progress-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Kelas: -</span>
-                        </div>
-                    </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                        <!-- Langkah 1: Pilih Kelas -->
-                        <div class="sm:col-span-4">
-                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">1. Pilih Kelas</label>
-                            <select id="scan-select-class" onchange="onScanClassChange()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none">
-                                <option value="">-- Pilih Kelas --</option>
-                            </select>
-                        </div>
-
-                        <!-- Langkah 2: Pilih Nama Santri -->
-                        <div class="sm:col-span-8">
-                            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">2. Pilih Nama Santri</label>
-                            <select id="scan-select-santri" onchange="onScanSantriChange()" disabled class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white text-slate-900 disabled:bg-slate-100 disabled:text-slate-400 focus:ring-2 focus:ring-indigo-500 outline-none">
-                                <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Langkah 3: Tombol Utama Mulai Scan LJK & Scan Ulang -->
-                    <div class="pt-1 flex flex-wrap items-center gap-2.5">
-                        <button id="btn-start-scan" onclick="startSingleShotCamera()" disabled class="flex-1 min-w-[190px] flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md shadow-indigo-200 disabled:shadow-none transition">
-                            <i data-lucide="camera" class="w-5 h-5"></i>
-                            <span id="btn-start-scan-label">3. Mulai Scan LJK</span>
-                        </button>
-
-                        <button id="btn-retry-top" onclick="retryCurrentScan()" class="hidden items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-md animate-pulse transition">
-                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-                            <span>Scan Ulang</span>
-                        </button>
-
-                        <label id="lbl-upload-scan" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold cursor-pointer transition">
-                            <i data-lucide="upload" class="w-4 h-4"></i>
-                            <span>Upload Foto</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="handleStudentImageUpload(event)">
-                        </label>
-
-                        <button onclick="runSimulatedStudentScan()" class="flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold transition" title="Uji coba scan otomatis untuk santri yang sedang dipilih">
-                            <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            <span>Simulasi Demo</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Viewport Kamera & Visual Koreksi -->
-                <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-800">
-                    <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-white">
-                        <div class="flex items-center gap-2">
-                            <span id="scanner-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-                            <span id="scanner-status-text" class="text-xs font-semibold text-slate-300">Kamera Siaga (Mati Otomatis Setelah 1x Scan)</span>
-                        </div>
-                        <span id="scan-mode-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Mode: Koreksi Santri</span>
-                    </div>
-
-                    <div class="relative w-full aspect-[3/4] sm:aspect-[4/3] bg-black flex items-center justify-center overflow-hidden">
-                        <video id="camera-video" class="hidden" playsinline autoplay muted></video>
-                        <canvas id="scanner-canvas" class="w-full h-full object-contain"></canvas>
-
-                        <!-- Banner Peringatan & Tombol Scan Ulang Bila Lama Belum Terdeteksi -->
-                        <div id="scanner-timeout-banner" class="hidden absolute bottom-3 left-3 right-3 z-20 bg-slate-950/90 border border-amber-500/60 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-xl">
-                            <div class="text-xs text-amber-200 font-medium">
-                                <span class="font-bold text-amber-400">LJK belum terkunci?</span> Pastikan 4 kotak hitam sudut terlihat terang & lurus.
-                            </div>
-                            <button onclick="retryCurrentScan()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
-                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                                <span>Scan Ulang</span>
-                            </button>
-                        </div>
-
-                        <!-- Overlay Saat Kamera Belum Dinyalakan / Sudah Mati Setelah Scan -->
-                        <div id="scanner-idle-overlay" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-900/95">
-                            <div class="w-16 h-16 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 mb-3">
-                                <i data-lucide="scan-line" class="w-8 h-8"></i>
-                            </div>
-                            <h3 id="idle-overlay-title" class="text-white font-bold text-base sm:text-lg mb-1">Kamera Dalam Kondisi Mati (Hemat Baterai)</h3>
-                            <p id="idle-overlay-desc" class="text-slate-400 text-xs sm:text-sm max-w-md">Pilih <strong>Kelas</strong> dan <strong>Nama Santri</strong> di atas, lalu klik <strong>"Mulai Scan LJK"</strong>. Kamera akan otomatis mengambil 1x gambar lalu mati.</p>
-                        </div>
-                    </div>
-
-                    <!-- Kontrol Saat Kamera Aktif + Pengaturan Sensitivitas -->
-                    <div class="p-3.5 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button id="btn-manual-snap" onclick="captureManualNow()" disabled class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-bold transition">
-                                <i data-lucide="aperture" class="w-4 h-4"></i>
-                                <span>Jepret Manual</span>
-                            </button>
-                            <button id="btn-rescan-bar" onclick="retryCurrentScan()" disabled class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-extrabold transition">
+                            <button id="btn-retry-top" onclick="retryCurrentScan()" class="hidden items-center justify-center gap-1.5 py-3 sm:py-3.5 px-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-md animate-pulse transition shrink-0">
                                 <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                                 <span>Scan Ulang</span>
                             </button>
-                            <button id="btn-stop-cam" onclick="stopCamera(true)" disabled class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 disabled:opacity-40 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
-                                <i data-lucide="video-off" class="w-4 h-4"></i>
-                                <span>Matikan Kamera</span>
-                            </button>
                         </div>
 
-                        <div class="flex items-center gap-2 text-xs text-slate-300">
-                            <span class="text-slate-400">Sensitivitas Arsiran:</span>
-                            <input type="range" id="omr-threshold" min="18" max="62" value="36" oninput="updateThresholdLabel(this.value)" class="w-24 sm:w-32 accent-indigo-500 cursor-pointer">
-                            <span id="threshold-val-label" class="font-mono font-bold text-indigo-300">36%</span>
+                        <!-- Aksi Pendukung Ringkas -->
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <label id="lbl-upload-scan" class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer transition">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                <span>Upload Foto</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleStudentImageUpload(event)">
+                            </label>
+
+                            <button onclick="runSimulatedStudentScan()" class="inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition" title="Uji coba scan otomatis">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                <span>Demo</span>
+                            </button>
+
+                            <span id="sticky-scan-target-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 truncate max-w-[180px] sm:max-w-[260px]">
+                                Mode Scan Langsung
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Kotak Nilai Selalu Terlihat di Samping Tombol Scan -->
+                    <div class="shrink-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-xl px-3.5 sm:px-5 py-2 flex flex-col items-center justify-center min-w-[112px] sm:min-w-[155px] border border-indigo-500/30 shadow-inner">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-indigo-300">NILAI</span>
+                            <span id="sticky-scan-time" class="text-[10px] text-slate-400 hidden sm:inline"></span>
+                        </div>
+                        <div id="sticky-final-score" class="text-3xl sm:text-4xl font-black text-emerald-400 leading-none my-0.5">0</div>
+                        <div class="flex items-center gap-2 text-[10px] sm:text-[11px] font-bold">
+                            <span class="text-emerald-300" title="Benar">B:<span id="sticky-correct">0</span></span>
+                            <span class="text-rose-300" title="Salah">S:<span id="sticky-wrong">0</span></span>
+                            <span class="text-slate-300" title="Kosong/Ganda">K:<span id="sticky-blank">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Pilih Kelas & Nama Santri (HANYA MUNCUL JIKA MODE DATABASE SANTRI AKTIF) -->
+                <div id="scan-database-selector-box" class="hidden mt-3 pt-3 border-t border-slate-200/80">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                            <span>Database Santri Aktif</span>
+                        </span>
+                        <span id="class-progress-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Kelas: -</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-4">
+                            <select id="scan-select-class" onchange="onScanClassChange()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white text-slate-900 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <option value="">-- Pilih Kelas --</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-8">
+                            <select id="scan-select-santri" onchange="onScanSantriChange()" disabled class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white text-slate-900 disabled:bg-slate-100 disabled:text-slate-400 focus:ring-2 focus:ring-indigo-500 outline-none">
+                                <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+                            </select>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Kolom Kanan (5 Kolom): Hasil Scan Terakhir -->
-            <div class="lg:col-span-5 space-y-4">
-                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80">
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <div>
-                            <h3 class="text-base font-bold text-slate-900">Hasil Pemindaian Terakhir</h3>
-                            <span id="last-scan-time" class="text-xs text-slate-400">Belum ada scan</span>
+            <!-- Grid Utama Kamera & Rincian Jawaban -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Kolom Kiri (7 Kolom): Viewport Kamera & Kontrol -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-800">
+                        <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-white">
+                            <div class="flex items-center gap-2">
+                                <span id="scanner-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                                <span id="scanner-status-text" class="text-xs font-semibold text-slate-300">Kamera Siaga (Mati Otomatis Setelah 1x Scan)</span>
+                            </div>
+                            <span id="scan-mode-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Mode: Scan Langsung</span>
                         </div>
-                        <button id="btn-rescan-last" onclick="rescanLastStudent()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                            <span>Scan Ulang LJK Ini</span>
-                        </button>
-                    </div>
 
-                    <!-- Kartu Skor Utama -->
-                    <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-5 text-white mb-5 shadow-md">
-                        <div class="flex items-start justify-between gap-3">
+                        <div class="relative w-full aspect-[3/4] sm:aspect-[4/3] bg-black flex items-center justify-center overflow-hidden">
+                            <video id="camera-video" class="hidden" playsinline autoplay muted></video>
+                            <canvas id="scanner-canvas" class="w-full h-full object-contain"></canvas>
+
+                            <!-- Banner Peringatan & Tombol Scan Ulang Bila Lama Belum Terdeteksi -->
+                            <div id="scanner-timeout-banner" class="hidden absolute bottom-3 left-3 right-3 z-20 bg-slate-950/90 border border-amber-500/60 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 shadow-xl">
+                                <div class="text-xs text-amber-200 font-medium">
+                                    <span class="font-bold text-amber-400">LJK belum terkunci?</span> Pastikan 4 kotak hitam sudut terlihat terang & lurus.
+                                </div>
+                                <button onclick="retryCurrentScan()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+                                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                    <span>Scan Ulang</span>
+                                </button>
+                            </div>
+
+                            <!-- Overlay Saat Kamera Belum Dinyalakan / Sudah Mati Setelah Scan -->
+                            <div id="scanner-idle-overlay" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-900/95">
+                                <div class="w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 mb-3">
+                                    <i data-lucide="scan-line" class="w-7 h-7"></i>
+                                </div>
+                                <h3 id="idle-overlay-title" class="text-white font-bold text-base mb-1">Siap Memindai LJK</h3>
+                                <p id="idle-overlay-desc" class="text-slate-400 text-xs sm:text-sm max-w-md">Klik tombol <strong>"Mulai Scan LJK"</strong> di paling atas untuk mengaktifkan kamera. Nilai akan langsung muncul di samping tombol Scan.</p>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Saat Kamera Aktif + Pengaturan Sensitivitas -->
+                        <div class="p-3.5 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="btn-manual-snap" onclick="captureManualNow()" disabled class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-bold transition">
+                                    <i data-lucide="aperture" class="w-4 h-4"></i>
+                                    <span>Jepret Manual</span>
+                                </button>
+                                <button id="btn-rescan-bar" onclick="retryCurrentScan()" disabled class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-extrabold transition">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                    <span>Scan Ulang</span>
+                                </button>
+                                <button id="btn-stop-cam" onclick="stopCamera(true)" disabled class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 disabled:opacity-40 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
+                                    <i data-lucide="video-off" class="w-4 h-4"></i>
+                                    <span>Matikan Kamera</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2 text-xs text-slate-300">
+                                <span class="text-slate-400">Sensitivitas Arsiran:</span>
+                                <input type="range" id="omr-threshold" min="18" max="62" value="62" oninput="updateThresholdLabel(this.value)" class="w-24 sm:w-32 accent-indigo-500 cursor-pointer">
+                                <span id="threshold-val-label" class="font-mono font-bold text-indigo-300">62%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan (5 Kolom): Rincian Hasil Scan Terakhir -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center justify-between gap-2 mb-3">
                             <div>
-                                <span id="res-santri-class" class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-500/30 border border-indigo-400/30 text-indigo-200 text-xs font-extrabold mb-1.5">KELAS -</span>
-                                <h4 id="res-santri-name" class="text-base sm:text-lg font-extrabold leading-snug text-white">Belum Ada Santri Dipindai</h4>
+                                <h3 class="text-base font-bold text-slate-900">Rincian Pemindaian Terakhir</h3>
+                                <span id="last-scan-time" class="text-xs text-slate-400">Belum ada scan</span>
                             </div>
-                            <div class="text-right shrink-0">
-                                <div class="text-[11px] uppercase tracking-wider text-indigo-300 font-semibold">Nilai</div>
-                                <div id="res-final-score" class="text-4xl sm:text-5xl font-black text-emerald-400">0</div>
+                            <button id="btn-rescan-last" onclick="rescanLastStudent()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition">
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Scan Ulang LJK Ini</span>
+                            </button>
+                        </div>
+
+                        <!-- Info Identitas & Ringkasan -->
+                        <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5 mb-4 flex items-center justify-between gap-3">
+                            <div>
+                                <span id="res-santri-class" class="inline-block px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-extrabold mb-1">SCAN LANGSUNG</span>
+                                <h4 id="res-santri-name" class="text-sm font-extrabold text-slate-900">Belum Ada LJK Dipindai</h4>
+                            </div>
+                            <div class="flex items-center gap-2 text-center shrink-0">
+                                <div class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                                    <div id="res-correct" class="text-sm font-black text-emerald-700">0</div>
+                                    <div class="text-[10px] font-semibold text-emerald-600">Benar</div>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200">
+                                    <div id="res-wrong" class="text-sm font-black text-rose-700">0</div>
+                                    <div class="text-[10px] font-semibold text-rose-600">Salah</div>
+                                </div>
+                                <div class="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200">
+                                    <div id="res-blank" class="text-sm font-black text-slate-700">0</div>
+                                    <div class="text-[10px] font-semibold text-slate-500">Kosong</div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/10 text-center">
-                            <div class="bg-emerald-500/20 rounded-xl py-2 px-1">
-                                <div id="res-correct" class="text-lg font-extrabold text-emerald-300">0</div>
-                                <div class="text-[11px] text-emerald-100/80 font-medium">Benar</div>
-                            </div>
-                            <div class="bg-rose-500/20 rounded-xl py-2 px-1">
-                                <div id="res-wrong" class="text-lg font-extrabold text-rose-300">0</div>
-                                <div class="text-[11px] text-rose-100/80 font-medium">Salah</div>
-                            </div>
-                            <div class="bg-slate-500/20 rounded-xl py-2 px-1">
-                                <div id="res-blank" class="text-lg font-extrabold text-slate-200">0</div>
-                                <div class="text-[11px] text-slate-300/80 font-medium">Kosong/Ganda</div>
+                        <!-- Legenda Warna Koreksi -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-[11px]">
+                            <span class="font-bold uppercase tracking-wider text-slate-500">Analisis Butir Soal</span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="flex items-center gap-1 text-emerald-700 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Benar</span>
+                                <span class="flex items-center gap-1 text-rose-700 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Salah</span>
+                                <span class="flex items-center gap-1 text-amber-700 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Kunci</span>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Legenda Warna Koreksi -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 text-[11px]">
-                        <span class="font-bold uppercase tracking-wider text-slate-500">Analisis Butir Soal</span>
-                        <div class="flex items-center gap-2.5">
-                            <span class="flex items-center gap-1 text-emerald-700 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Benar</span>
-                            <span class="flex items-center gap-1 text-rose-700 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Salah</span>
-                            <span class="flex items-center gap-1 text-amber-700 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Kunci</span>
-                        </div>
-                    </div>
-
-                    <div id="scan-item-breakdown" class="max-h-[320px] overflow-y-auto grid grid-cols-5 gap-1.5 pr-1">
-                        <div class="col-span-5 text-center py-10 text-xs text-slate-400">
-                            Pilih kelas & nama santri lalu mulai pemindaian LJK.
+                        <div id="scan-item-breakdown" class="max-h-[340px] overflow-y-auto grid grid-cols-5 gap-1.5 pr-1">
+                            <div class="col-span-5 text-center py-10 text-xs text-slate-400">
+                                Klik tombol "Mulai Scan LJK" di paling atas untuk mulai mengoreksi.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -768,7 +797,6 @@
     <script>
         /**
          * 1. FALLBACK DATABASE SANTRI (IDENTIK DENGAN data_santri.js)
-         * Digunakan secara otomatis apabila file eksternal data_santri.js tidak ditemukan.
          */
         const FALLBACK_DATA_SANTRI = {
             "7A": ["ABDULLAH RASYIQUL AKRAM", "ABDUROHMAN KHOLIL", "ABDURROZZAQ", "ADRIAN FACHRY AS'ARY", "ALBY FACHRIE", "ALIF ZIYAD ZAEN", "ATHAR RIZKY YUDHISTIRA", "AUFA AL HAMIDI", "BINTANG JULIANT ALFARABI", "FADHIL NASHIR ALBANI", "FAIZ ARFAN HAIKAL", "FAYADH ELFATA", "HADZUKI ADITYA RAMADHAN", "HAFIDS AL GHAZALI", "HARITS ARKAAN", "HUSAIN ANAKI", "LALU IQRA ILYAS", "M. GHAISAN INDIKA HILMY", "MU'ADZ", "MUH. GHAFAR ARIEF SETIOBUDI", "MUHAMMAD ADIB", "MUHAMMAD AL FAIZ", "MUHAMMAD ALFIAN RIZQI", "MUHAMMAD AQIL", "MUHAMMAD AQIL ALMAIR RAMADHAN", "MUHAMMAD NAYAKA HAKAM", "MUHAMMAD TRISTAN ALIEF PRABOWO", "MUHAMMAD ZAKY AL HAFIZH FAUZAN", "NADYANDA MUCHALI AL MAJIID", "RESKI ARSY NEGARA", "SULTAN FAIZULLAH ATMIJOYO", "SYABANIN ALKAUTSAR IRAWAN", "SYAFIIQ AL-ATSARI", "UKASYAH ABDURROHMAN", "UWAIS", "YUSUF ABDURRAHMAN FANSURI"],
@@ -800,11 +828,13 @@
                 questionCount: 40, // 10, 20, 25, 30, 35, 40, 50
                 optionCount: 5,    // 4 (A-D) atau 5 (A-E)
                 maxScore: 100,
-                orientation: 'portrait' // 'portrait' atau 'landscape'
+                orientation: 'portrait', // 'portrait' atau 'landscape'
+                scanMode: 'direct'       // 'direct' (Mode Scan Langsung - default) atau 'database' (Mode Database Santri)
             },
             answerKey: {},       // { 1: 'A', 2: 'C', ... }
             scannedRecords: {},  // Key unik: "7A::ABDULLAH RASYIQUL AKRAM"
-            threshold: 0.36,
+            directScanCounter: 0,
+            threshold: 0.62,     // Default sensitivitas arsiran dimaksimalkan (62%)
             scanForKeyMode: false,
             cameraStream: null,
             isScanningLoop: false,
@@ -818,7 +848,7 @@
 
         const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
         const PRESETS_STORAGE_KEY = 'GUScan_id_saved_presets_v1';
-        const ACTIVE_SESSION_KEY = 'GUScan_id_active_session_v1';
+        const ACTIVE_SESSION_KEY = 'GUScan_id_active_session_v2';
 
         const CV_BUFFERS = {
             size: 0,
@@ -830,7 +860,7 @@
         };
 
         /**
-         * 3. SPESIFIKASI GEOMETRIS LJK RAMPING & PRESISI (TANPA RUANG KOSONG BERLEBIH)
+         * 3. SPESIFIKASI GEOMETRIS LJK RAMPING & PRESISI
          */
         function getLJKLayoutMetrics(
             questionCount = APP_STATE.config.questionCount,
@@ -841,14 +871,12 @@
             const anchorSize = 40;
             const quietZone = 8;
 
-            // Tentukan jumlah kolom agar tinggi LJK tetap ramping
             let numCols = 3;
             if (!isLandscape) {
                 if (questionCount <= 10) numCols = 1;
                 else if (questionCount <= 35) numCols = 2;
                 else numCols = 3;
             } else {
-                // Mode Landscape: maksimal 10 baris per kolom agar tinggi gambar LJK ~ 1/4 - 1/3 A4 Portrait
                 if (questionCount <= 10) numCols = 2;
                 else if (questionCount <= 40) numCols = 4;
                 else numCols = 5;
@@ -856,7 +884,6 @@
 
             const rowsPerCol = Math.ceil(questionCount / numCols);
 
-            // Ukuran bulatan & jarak rapat bergaya ZipGrade
             const radius = isLandscape
                 ? (numCols >= 5 ? 12 : 13)
                 : (numCols === 1 ? 16.5 : (numCols === 2 ? 15 : 13.5));
@@ -1162,7 +1189,6 @@
                 ctx.lineWidth = 2.2;
                 ctx.strokeRect(colX, colY, colW, examBoxH);
 
-                // Header putih nama sekolah dengan teks hitam agar tidak mengganggu deteksi kotak jangkar
                 const schoolBarH = 44;
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(colX + 1, colY + 1, colW - 2, schoolBarH - 1);
@@ -1246,7 +1272,6 @@
                 }
             }
 
-            // Bidang pilihan jawaban rapat ke garis pinggir
             ctx.strokeStyle = '#0f172a';
             ctx.lineWidth = 2.2;
             ctx.strokeRect(ansBox.left, ansBox.top, ansBox.width, ansBox.height);
@@ -1313,7 +1338,7 @@
         }
 
         /**
-         * 5. MESIN COMPUTER VISION OMR (ADAPTIVE THRESHOLD + 4-CORNER ANCHOR + PERSPECTIVE WARP)
+         * 5. MESIN COMPUTER VISION OMR (ADAPTIVE THRESHOLD + 4-CORNER ANCHOR)
          */
         function ensureCVBuffers(w, h) {
             const total = w * h;
@@ -1635,10 +1660,68 @@
         }
 
         /**
-         * 6. ALUR PEMILIHAN KELAS & SANTRI + KAMERA 1X SCAN OTOMATIS
+         * 6. MODE SCAN LANGSUNG VS MODE DATABASE SANTRI + KAMERA 1X SCAN
          */
         function getRecordKey(className, santriName) {
             return `${className}::${santriName}`;
+        }
+
+        function isDatabaseScanMode() {
+            return APP_STATE.config.scanMode === 'database';
+        }
+
+        function setScanMode(mode) {
+            APP_STATE.config.scanMode = mode === 'database' ? 'database' : 'direct';
+            const isDb = isDatabaseScanMode();
+
+            const btnDirect = document.getElementById('btn-scanmode-direct');
+            const btnDb = document.getElementById('btn-scanmode-database');
+            const hint = document.getElementById('scanmode-hint');
+
+            if (isDb) {
+                btnDb.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-indigo-600 bg-white text-indigo-700 text-xs font-extrabold shadow-sm transition';
+                btnDirect.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border border-slate-300 bg-white/80 text-slate-600 hover:bg-white text-xs font-semibold transition';
+                hint.innerHTML = '<strong>Mode Database Santri:</strong> Munculkan menu pilih Kelas & Nama Santri di bilah "3. Scan LJK". Hasil scan otomatis tersimpan ke rekap kelas.';
+            
+            } else {
+                btnDirect.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border-2 border-indigo-600 bg-white text-indigo-700 text-xs font-extrabold shadow-sm transition';
+                btnDb.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border border-slate-300 bg-white/80 text-slate-600 hover:bg-white text-xs font-semibold transition';
+                hint.innerHTML = '<strong>Mode Scan Langsung (Default):</strong> Tombol Scan langsung aktif tanpa memilih santri. Nilai tampil besar di samping tombol Scan untuk tulis nilai manual.';
+            }
+
+            applyScanModeUI();
+            persistState();
+        }
+
+        function applyScanModeUI() {
+            const isDb = isDatabaseScanMode();
+            const dbBox = document.getElementById('scan-database-selector-box');
+            const targetBadge = document.getElementById('sticky-scan-target-badge');
+            const idleDesc = document.getElementById('idle-overlay-desc');
+
+            if (dbBox) {
+                if (isDb) dbBox.classList.remove('hidden');
+                else dbBox.classList.add('hidden');
+            }
+
+            if (targetBadge) {
+                if (isDb) {
+                    const cls = document.getElementById('scan-select-class')?.value || '';
+                    const santri = document.getElementById('scan-select-santri')?.value || '';
+                    targetBadge.textContent = (cls && santri) ? `${cls} • ${santri}` : 'Pilih Kelas & Santri';
+                } else {
+                    targetBadge.textContent = 'Mode Scan Langsung (Tanpa Pilih Santri)';
+                }
+            }
+
+            if (idleDesc) {
+                idleDesc.innerHTML = isDb
+                    ? 'Pilih <strong>Kelas</strong> dan <strong>Nama Santri</strong> di panel atas, lalu klik <strong>"Mulai Scan LJK"</strong>.'
+                    : 'Klik tombol <strong>"Mulai Scan LJK"</strong> di paling atas untuk mengaktifkan kamera. Nilai langsung tampil di samping tombol Scan.';
+            }
+
+            updateScanModeBadge();
+            updateScanButtonState();
         }
 
         function populateClassDropdowns() {
@@ -1710,22 +1793,33 @@
         }
 
         function updateScanButtonState() {
-            const className = document.getElementById('scan-select-class').value;
-            const santriName = document.getElementById('scan-select-santri').value;
             const btn = document.getElementById('btn-start-scan');
             const label = document.getElementById('btn-start-scan-label');
+            const targetBadge = document.getElementById('sticky-scan-target-badge');
+
+            if (!isDatabaseScanMode()) {
+                btn.disabled = false;
+                label.textContent = 'Mulai Scan LJK';
+                if (targetBadge) targetBadge.textContent = 'Mode Scan Langsung (Tanpa Pilih Santri)';
+                return;
+            }
+
+            const className = document.getElementById('scan-select-class').value;
+            const santriName = document.getElementById('scan-select-santri').value;
 
             if (className && santriName) {
                 btn.disabled = false;
-                label.textContent = `3. Mulai Scan LJK (${santriName.split(' ')[0]})`;
+                label.textContent = `Scan LJK (${santriName.split(' ')[0]})`;
+                if (targetBadge) targetBadge.textContent = `${className} • ${santriName}`;
             } else {
                 btn.disabled = true;
-                label.textContent = '3. Mulai Scan LJK';
+                label.textContent = 'Pilih Kelas & Santri';
+                if (targetBadge) targetBadge.textContent = 'Pilih Kelas & Santri Dahulu';
             }
         }
 
         async function startSingleShotCamera() {
-            if (!APP_STATE.scanForKeyMode) {
+            if (!APP_STATE.scanForKeyMode && isDatabaseScanMode()) {
                 const className = document.getElementById('scan-select-class').value;
                 const santriName = document.getElementById('scan-select-santri').value;
                 if (!className || !santriName) {
@@ -1772,7 +1866,7 @@
                 requestAnimationFrame(singleShotLoop);
             } catch (err) {
                 console.error(err);
-                showToast('Gagal mengakses kamera. Pastikan izin kamera aktif atau gunakan Upload Foto / Simulasi Demo.', 'error');
+                showToast('Gagal mengakses kamera. Pastikan izin kamera aktif atau gunakan Upload Foto / Demo.', 'error');
             }
         }
 
@@ -1810,12 +1904,13 @@
         }
 
         function rescanLastStudent() {
-            if (!APP_STATE.lastScannedTarget) return;
-            const { className, santriName } = APP_STATE.lastScannedTarget;
-            document.getElementById('scan-select-class').value = className;
-            onScanClassChange();
-            document.getElementById('scan-select-santri').value = santriName;
-            updateScanButtonState();
+            if (isDatabaseScanMode() && APP_STATE.lastScannedTarget) {
+                const { className, santriName } = APP_STATE.lastScannedTarget;
+                document.getElementById('scan-select-class').value = className;
+                onScanClassChange();
+                document.getElementById('scan-select-santri').value = santriName;
+                updateScanButtonState();
+            }
             startSingleShotCamera();
         }
 
@@ -1923,16 +2018,32 @@
                 return;
             }
 
+            if (Object.keys(APP_STATE.answerKey).length === 0) {
+                showToast('Peringatan: Kunci jawaban masih kosong! Skor akan bernilai 0.', 'warning');
+            }
+
+            // MODE SCAN LANGSUNG (Tanpa database santri)
+            if (!isDatabaseScanMode()) {
+                APP_STATE.directScanCounter++;
+                const evaluation = evaluateStudentAnswers(
+                    'SCAN LANGSUNG',
+                    `Lembar LJK #${APP_STATE.directScanCounter}`,
+                    omrResult.answers,
+                    omrResult.annotatedDataUrl
+                );
+                APP_STATE.lastScannedTarget = null;
+                renderLastScanCard(evaluation);
+                showToast(`Selesai! Nilai: ${evaluation.finalScore} (Benar: ${evaluation.correct}, Salah: ${evaluation.wrong})`, 'success');
+                return;
+            }
+
+            // MODE DATABASE SANTRI
             const className = document.getElementById('scan-select-class').value;
             const santriName = document.getElementById('scan-select-santri').value;
 
             if (!className || !santriName) {
                 showToast('Pilih kelas dan nama santri terlebih dahulu.', 'warning');
                 return;
-            }
-
-            if (Object.keys(APP_STATE.answerKey).length === 0) {
-                showToast('Peringatan: Kunci jawaban masih kosong! Skor akan bernilai 0.', 'warning');
             }
 
             const evaluation = evaluateStudentAnswers(className, santriName, omrResult.answers, omrResult.annotatedDataUrl);
@@ -1990,9 +2101,17 @@
         }
 
         function renderLastScanCard(evalData) {
-            document.getElementById('res-santri-class').textContent = `KELAS ${evalData.className}`;
+            // Update kotak nilai sticky di paling atas
+            document.getElementById('sticky-final-score').textContent = evalData.finalScore;
+            document.getElementById('sticky-correct').textContent = evalData.correct;
+            document.getElementById('sticky-wrong').textContent = evalData.wrong;
+            document.getElementById('sticky-blank').textContent = evalData.blank;
+            document.getElementById('sticky-scan-time').textContent = evalData.timestamp;
+
+            // Update panel rincian sebelah kanan
+            document.getElementById('res-santri-class').textContent =
+                evalData.className === 'SCAN LANGSUNG' ? 'SCAN LANGSUNG' : `KELAS ${evalData.className}`;
             document.getElementById('res-santri-name').textContent = evalData.santriName;
-            document.getElementById('res-final-score').textContent = evalData.finalScore;
             document.getElementById('res-correct').textContent = evalData.correct;
             document.getElementById('res-wrong').textContent = evalData.wrong;
             document.getElementById('res-blank').textContent = evalData.blank;
@@ -2026,12 +2145,14 @@
             const file = event.target.files[0];
             if (!file) return;
 
-            const className = document.getElementById('scan-select-class').value;
-            const santriName = document.getElementById('scan-select-santri').value;
-            if (!className || !santriName) {
-                showToast('Pilih Kelas dan Nama Santri terlebih dahulu sebelum mengunggah foto LJK.', 'warning');
-                event.target.value = '';
-                return;
+            if (isDatabaseScanMode()) {
+                const className = document.getElementById('scan-select-class').value;
+                const santriName = document.getElementById('scan-select-santri').value;
+                if (!className || !santriName) {
+                    showToast('Pilih Kelas dan Nama Santri terlebih dahulu sebelum mengunggah foto LJK.', 'warning');
+                    event.target.value = '';
+                    return;
+                }
             }
 
             stopCamera(false, false);
@@ -2061,11 +2182,16 @@
         }
 
         function runSimulatedStudentScan() {
-            const className = document.getElementById('scan-select-class').value;
-            const santriName = document.getElementById('scan-select-santri').value;
-            if (!className || !santriName) {
-                showToast('Pilih Kelas dan Nama Santri terlebih dahulu untuk menjalankan simulasi scan.', 'warning');
-                return;
+            let className = 'SCAN LANGSUNG';
+            let santriName = 'Demo Lembar LJK';
+
+            if (isDatabaseScanMode()) {
+                className = document.getElementById('scan-select-class').value;
+                santriName = document.getElementById('scan-select-santri').value;
+                if (!className || !santriName) {
+                    showToast('Pilih Kelas dan Nama Santri terlebih dahulu untuk menjalankan simulasi scan.', 'warning');
+                    return;
+                }
             }
 
             stopCamera(false, false);
@@ -2223,12 +2349,16 @@
 
         function updateScanModeBadge() {
             const badge = document.getElementById('scan-mode-badge');
+            if (!badge) return;
             if (APP_STATE.scanForKeyMode) {
                 badge.textContent = 'Mode: SCAN KUNCI JAWABAN';
                 badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-            } else {
-                badge.textContent = 'Mode: Koreksi Santri';
+            } else if (isDatabaseScanMode()) {
+                badge.textContent = 'Mode: Database Santri';
                 badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
+            } else {
+                badge.textContent = 'Mode: Scan Langsung';
+                badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30';
             }
         }
 
@@ -2342,6 +2472,7 @@
         }
 
         function jumpToScanSantri(className, santriName) {
+            setScanMode('database');
             switchTab('scan');
             document.getElementById('scan-select-class').value = className;
             onScanClassChange();
@@ -2461,15 +2592,15 @@
 
             const ws = XLSX.utils.aoa_to_sheet(sheetRows);
             ws['!cols'] = [
-                { wch: 5 },  // No
-                { wch: 38 }, // Nama Santri
-                { wch: 8 },  // Kelas
-                { wch: 15 }, // Status
-                { wch: 8 },  // Benar
-                { wch: 8 },  // Salah
-                { wch: 14 }, // Kosong
-                { wch: 12 }, // Nilai Akhir
-                { wch: 14 }  // Waktu Scan
+                { wch: 5 },
+                { wch: 38 },
+                { wch: 8 },
+                { wch: 15 },
+                { wch: 8 },
+                { wch: 8 },
+                { wch: 14 },
+                { wch: 12 },
+                { wch: 14 }
             ];
             return ws;
         }
@@ -2565,13 +2696,13 @@
             if (typeof DATA_SANTRI !== 'undefined' && DATA_SANTRI && Object.keys(DATA_SANTRI).length > 0) {
                 APP_STATE.santriDB = DATA_SANTRI;
                 const total = Object.values(DATA_SANTRI).reduce((acc, arr) => acc + arr.length, 0);
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>data_santri.js (${total} santri)</span>`;
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>data_santri.js (${total})</span>`;
             } else {
                 APP_STATE.santriDB = FALLBACK_DATA_SANTRI;
                 const total = Object.values(FALLBACK_DATA_SANTRI).reduce((acc, arr) => acc + arr.length, 0);
-                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800';
-                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span><span>Database Santri (${total} santri)</span>`;
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-800';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span><span>Database (${total})</span>`;
             }
         }
 
@@ -2596,8 +2727,8 @@
                         APP_STATE.santriDB = parsedObj;
                         const total = Object.values(parsedObj).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
                         const badge = document.getElementById('data-source-badge');
-                        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800';
-                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>${file.name} (${total} santri)</span>`;
+                        badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800';
+                        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span><span>${file.name} (${total})</span>`;
 
                         populateClassDropdowns();
                         renderDashboardAndTable();
@@ -2625,17 +2756,20 @@
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = 'tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100';
+                btn.className = 'tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100';
             });
             document.getElementById(`tab-btn-${tabName}`).className =
-                'tab-btn flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm';
+                'tab-btn flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm';
 
             if (tabName === 'setup') {
                 renderLJKCanvas(document.getElementById('ljk-template-canvas'));
             } else if (tabName === 'key') {
                 renderAnswerKeyGrid();
             } else if (tabName === 'scan') {
-                onScanClassChange();
+                applyScanModeUI();
+                if (isDatabaseScanMode()) {
+                    onScanClassChange();
+                }
             } else if (tabName === 'results') {
                 renderDashboardAndTable();
             }
@@ -2754,6 +2888,7 @@
             document.getElementById('cfg-options').value = String(APP_STATE.config.optionCount);
             document.getElementById('cfg-max-score').value = APP_STATE.config.maxScore;
 
+            setScanMode(APP_STATE.config.scanMode || 'direct');
             setOrientation(APP_STATE.config.orientation);
         }
 
@@ -2887,7 +3022,7 @@
             const keyTotal = Object.keys(APP_STATE.answerKey).length;
             const scanTotal = Object.keys(APP_STATE.scannedRecords).length;
             showToast(
-                `Dimuat: "${preset.name}" (${keyTotal}/${APP_STATE.config.questionCount} kunci, ${scanTotal} nilai santri). Siap scan LJK susulan!`,
+                `Dimuat: "${preset.name}" (${keyTotal}/${APP_STATE.config.questionCount} kunci, ${scanTotal} nilai santri).`,
                 'success'
             );
         }
@@ -3083,6 +3218,7 @@
             loadSavedPresetsFromStorage();
             loadPersistedState();
             populateClassDropdowns();
+            applyScanModeUI();
             renderDashboardAndTable();
         });
     </script>
